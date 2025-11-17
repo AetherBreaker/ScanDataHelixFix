@@ -12,7 +12,7 @@ OUTPUT_DIR = CWD / "out"
 OUTPUT_DIR.mkdir(exist_ok=True)
 
 
-ROLL_UPCS = (
+ROLL_UPCS: list[str] = (
   read_csv(
     CWD / "Helix UPCs.csv",
     dtype=str,
@@ -21,7 +21,7 @@ ROLL_UPCS = (
     usecols=["UPC"],
   )
   .squeeze()
-  .tolist()
+  .tolist()  # type: ignore
 )
 
 
